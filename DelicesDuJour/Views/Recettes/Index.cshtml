@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Recettes";
+}
+
+<div>
+    <h1>Recettes</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>nom</th>
+                <th>temps_preparation</th>
+                <th>temps_cuisson</th>
+                <th>difficulte</th>
+                <th>photo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var recette in @Model!)
+            {
+                <tr>
+                    <td>@(recette.id)</td>
+                    <td>@(recette.nom)</td>
+                    <td>@(recette.temps_preparation)</td>
+                    <td>@(recette.temps_cuisson)</td>
+                    <td>@(recette.difficulte)</td>
+                    <td>@(recette.photo)</td>
+                    <td><a asp-controller="Recettes" asp-action="Detail" asp-route-id="@(recette.id)">Detail</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div> 
