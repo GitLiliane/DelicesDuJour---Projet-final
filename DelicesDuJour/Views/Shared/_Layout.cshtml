@@ -1,49 +1,222 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@using System.Security.Claims
+<!DOCTYPE html>
+<html lang="fr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - DelicesDuJour</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    @* <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" /> *@
+    <link rel="stylesheet" href="~/lib/splidejs/css/splide.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/DelicesDuJour.styles.css" asp-append-version="true" />
+    @* <link rel="stylesheet" href="~/DelicesDuJour.styles.css" asp-append-version="true" /> *@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">DelicesDuJour</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
+        <div id="header-top-line">
+
+            <nav id="filters_nav" class="texte_filtre">
+                <div id="barre_recherche">
+                    <input type="text" name="recherche" id="Rche">
+                    <button id="bouttonRecherche" type="button">Rechercher</button>
+
+
+
                 </div>
+                <h1>Recherche rapide</h1>
+                <fieldset>
+                    <legend>Durée de préparation</legend>
+                    <input type="range" name="durrée" id="durée" min="0" max="5">
+                </fieldset>
+                <fieldset>
+                    <legend>
+                        Catégories
+                    </legend>
+                    <div>
+                        <label for="categorie">catégories</label>
+                        <select name="categorie" id="categorie">
+                            <optgroup label="Type de plat">
+                                <option value="Entrées">Entrées</option>
+                                <option value="Plats">Plats</option>
+                                <option value="Dessert">Dessert</option>
+                                <option value="Soupe">Soupe</option>
+                        </select>
+
+
+                        </optgroup>
+
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Difficulté</legend>
+                    <div>
+
+                        <input type="radio" name="Difficulté" id="Facile" value="Facile" check>
+                        <label for="Facile">Facile</label>
+
+                        <input type="radio" name="Difficulté" id="Moyen" value="Moyen" check>
+                        <label for="Moyen">Moyen</label>
+
+                        <input type="radio" name="Difficulté" id="Difficile" value="Difficile" check>
+                        <label for="Difficile">Difficile</label>
+                    </div>
+                </fieldset>
+
+
+
+            </nav>
+
+            <div>
+
+                <a asp-controller="Home" asp-action="Index">
+
+                    <img src="/images/logo_delice_du_jour.png" alt="Logo_delices_du_jour" class="logo"
+                         height="150">
+                </a>
+
+            </div>
+
+            <div id="searchbar-wrapper">
+
+                <input type="text" name="recherche" id="recherche">
+                <button id="btnrecherche" type="button">Rechercher</button>
+
+            </div>
+
+            <div>
+                @if (User.FindFirstValue(ClaimTypes.Role) == "Admin")
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-controller="Administration"
+                           asp-action="Index">Administration</a>
+                    </li>
+                }
+
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-controller="MonCompte" asp-action="Index" asp-route-id="@User.FindFirstValue(ClaimTypes.NameIdentifier)">Mon compte</a>
+                    </li>
+                    <li>
+                        <a class="nav-link text-dark" asp-controller="Access" asp-action="Logout">Se déconnecter</a>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-controller="Access" asp-action="SignIn">Se connecter</a>
+                    </li>
+                }
+                
+            </div>
+           @*  <button  *@@* class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"> *@
+
+                <button id="buttonEvaluer">
+
+                    <a asp-controller="Recettes" asp-action="RechAvancee">Recherche Avancée</a>
+
+                </button>
+        </div>
+
+
+
+        <nav class="nav_menu">
+            <nav class="recherche_filtre">
+                <img src="/images/menu-burger.png" alt="menu hamburger" id="btn_toogle_filters" class="menu_hamburger">
+
+            </nav>
+            
+
+            <div id="Menu">
+                <ul>
+                    <li><a asp-controller="Recettes" asp-action="Index" asp-route-categorie="entrees">Entrées</a></li>
+                    <li> <a asp-controller="Recettes" asp-action="Index" asp-route-categorie="plat">Plats</a></li>
+                    <li><a asp-controller="Recettes" asp-action="Index" asp-route-categorie="dessert">Desserts</a></li>
+                    <li><a asp-controller="Recettes" asp-action="Index" asp-route-categorie="soupe">Soupes</a></li>
+
+                </ul>
             </div>
         </nav>
     </header>
     <div class="container">
+        <partial name="_CookieConsentPartial" />
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
     <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2025 - DelicesDuJour - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        <div class="a-droite">
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" id="svgReseaux">
+                    <path fill="currentColor"
+                          d="M108.56 342.78a60.34 60.34 0 1 0 60.56 60.44a60.63 60.63 0 0 0-60.56-60.44" />
+                    <path fill="currentColor"
+                          d="M48 186.67v86.55c52 0 101.94 15.39 138.67 52.11s52 86.56 52 138.67h86.66c0-151.56-125.66-277.33-277.33-277.33" />
+                    <path fill="currentColor"
+                          d="M48 48v86.56c185.25 0 329.22 144.08 329.22 329.44H464C464 234.66 277.67 48 48 48" />
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"
+                     id="svgFacebook">
+                    <path fill="currentColor"
+                          d="M581.76 80.496c3.808 0 5.999.16 5.999.16h83.568l-.431 96h-83.008c-45.68 0-44.624 39.007-44.624 39.007v152.192h161.632l-22.56 95.872h-139.6v479.776h-95.904l-.064-479.776H319.36l-.256-95.872h127.712V218.671C446.83 88.591 554.864 80.495 581.76 80.495zm89.567.159h.16zm-89.567-64.16c-23.008 0-67.97 3.809-110.562 29.473c-40.32 24.256-88.368 73.935-88.368 172.688v85.183h-63.712c-17.008 0-33.312 6.784-45.344 18.817a64 64 0 0 0-18.655 45.408l.256 95.872c.128 35.248 28.752 63.776 64 63.776h63.408l.064 415.776c0 35.344 28.657 64 64 64h95.905c35.343 0 64-28.656 64-64V527.712h75.6c28.4 0 53.407-18.72 61.407-45.967l22.56-95.873c5.68-19.343 1.903-40.255-10.192-56.368a63.91 63.91 0 0 0-51.217-25.664h-97.632v-63.152l63.632-.032c35.216 0 63.84-28.464 64-63.712l.431-92.752a64 64 0 0 0 .097-3.536c0-35.344-28.592-64-63.935-64h-81.936c-1.84-.096-4.496-.16-7.807-.161" />
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" id="svgTwitter">
+                    <path fill="currentColor"
+                          d="M88.5 26.12a31.6 31.6 0 0 1-9.073 2.486a15.84 15.84 0 0 0 6.945-8.738A31.6 31.6 0 0 1 76.341 23.7a15.78 15.78 0 0 0-11.531-4.988c-8.724 0-15.798 7.072-15.798 15.798c0 1.237.14 2.444.41 3.601c-13.13-.659-24.77-6.949-32.562-16.508a15.73 15.73 0 0 0-2.139 7.943a15.79 15.79 0 0 0 7.028 13.149a15.76 15.76 0 0 1-7.155-1.976q-.003.098-.002.199c0 7.652 5.445 14.037 12.671 15.49a15.9 15.9 0 0 1-7.134.27c2.01 6.275 7.844 10.844 14.757 10.972a31.7 31.7 0 0 1-19.62 6.763q-1.913 0-3.769-.221a44.7 44.7 0 0 0 24.216 7.096c29.058 0 44.948-24.071 44.948-44.945q0-1.027-.046-2.046A32 32 0 0 0 88.5 26.12" />
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"
+                     id="svgPinterest">
+                    <path fill="currentColor"
+                          d="M256.05 32c-123.7 0-224 100.3-224 224c0 91.7 55.2 170.5 134.1 205.2c-.6-15.6-.1-34.4 3.9-51.4c4.3-18.2 28.8-122.1 28.8-122.1s-7.2-14.3-7.2-35.4c0-33.2 19.2-58 43.2-58c20.4 0 30.2 15.3 30.2 33.6c0 20.5-13.1 51.1-19.8 79.5c-5.6 23.8 11.9 43.1 35.4 43.1c42.4 0 71-54.5 71-119.1c0-49.1-33.1-85.8-93.2-85.8c-67.9 0-110.3 50.7-110.3 107.3c0 19.5 5.8 33.3 14.8 43.9c4.1 4.9 4.7 6.9 3.2 12.5c-1.1 4.1-3.5 14-4.6 18c-1.5 5.7-6.1 7.7-11.2 5.6c-31.3-12.8-45.9-47-45.9-85.6c0-63.6 53.7-139.9 160.1-139.9c85.5 0 141.8 61.9 141.8 128.3c0 87.9-48.9 153.5-120.9 153.5c-24.2 0-46.9-13.1-54.7-27.9c0 0-13 51.6-15.8 61.6c-4.7 17.3-14 34.5-22.5 48a225.1 225.1 0 0 0 63.5 9.2c123.7 0 224-100.3 224-224S379.75 32 256.05 32" />
+                </svg>
+                <img src="/images/png-transparent-trustpilot-logos-brands-in-colors-icon.png"
+                     alt="logoTrustPilot" id="logoTrustPilot">
+            </div>
+            <div id="divReserve">
+                <p id="droits">© 2025 Délices du jour - Tous droits réservés</p>
+            </div>
+            <div id="divContact">
+                <div>
+                    <ul>
+                        <li>
+                            <a href="http://">Faire un don</a>
+                        </li>
+                    </ul>
+
+
+                </div>
+                <div>
+                    <ul>
+                        <li>
+                            <a href="http://">S'abonner à la newsletter</a>
+                        </li>
+                    </ul>
+
+
+                </div>
+
+                <div>
+                    <ul>
+                        <li>
+                            <a href="/Contact.html">Contact</a>
+                        </li>
+                    </ul>
+
+
+                </div>
+            </div>
+
         </div>
+        <a class="nav-link text-dark" asp-area="" asp-controller="Home"
+           asp-action="Privacy">Privacy</a>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/splidejs/js/splide.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

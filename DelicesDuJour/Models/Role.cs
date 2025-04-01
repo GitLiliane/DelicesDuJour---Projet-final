@@ -1,9 +1,8 @@
 ﻿namespace DelicesDuJour.Models
 {
-    public class ingredients
+    public class Role
     {
-        public int id { get; }
+        public int id { get; set; }
         public string? nom { get; set; }
-        
     }
 }

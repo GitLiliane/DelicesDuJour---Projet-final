@@ -1,0 +1,212 @@
+﻿@model RechAvanceeViewModel
+
+<form asp-controller="Recettes" asp-action="RechAvancee" method="post">
+    <div id="searchbar-wrapper">
+        <label asp-for="@Model.nom"></label>
+        <input asp-for="@Model.nom ">
+        <span asp-validation-for="@Model.nom" class="text-danger"></span>
+
+    </div>
+    <div id="div1RechercheAvancee">
+
+        <div class="div2RechercheAvancee">
+
+            <h2>
+                <label asp-for="@Model.categories_id"></label>
+                <select asp-for="@Model.categories_id" asp-items="@Model.categories"></select>
+                <span asp-validation-for="@Model.categories_id" class="text-danger"></span>
+
+
+            </h2>
+
+
+
+
+        </div>
+
+        <div class="div2RechercheAvancee">
+            <h2>
+                Avis clients
+                <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"
+                     id="svgNote">
+                    <path fill="#fdd835"
+                          d="m68.05 7.23l13.46 30.7a7.05 7.05 0 0 0 5.82 4.19l32.79 2.94c3.71.54 5.19 5.09 2.5 7.71l-24.7 20.75c-2 1.68-2.91 4.32-2.36 6.87l7.18 33.61c.63 3.69-3.24 6.51-6.56 4.76L67.56 102a7.03 7.03 0 0 0-7.12 0l-28.62 16.75c-3.31 1.74-7.19-1.07-6.56-4.76l7.18-33.61c.54-2.55-.36-5.19-2.36-6.87L5.37 52.78c-2.68-2.61-1.2-7.17 2.5-7.71l32.79-2.94a7.05 7.05 0 0 0 5.82-4.19l13.46-30.7c1.67-3.36 6.45-3.36 8.11-.01" />
+                    <path fill="#ffff8d"
+                          d="m67.07 39.77l-2.28-22.62c-.09-1.26-.35-3.42 1.67-3.42c1.6 0 2.47 3.33 2.47 3.33l6.84 18.16c2.58 6.91 1.52 9.28-.97 10.68c-2.86 1.6-7.08.35-7.73-6.13" />
+                    <path fill="#f4b400"
+                          d="M95.28 71.51L114.9 56.2c.97-.81 2.72-2.1 1.32-3.57c-1.11-1.16-4.11.51-4.11.51l-17.17 6.71c-5.12 1.77-8.52 4.39-8.82 7.69c-.39 4.4 3.56 7.79 9.16 3.97" />
+                </svg>
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"
+                     id="svgNote">
+                    <path fill="#fdd835"
+                          d="m68.05 7.23l13.46 30.7a7.05 7.05 0 0 0 5.82 4.19l32.79 2.94c3.71.54 5.19 5.09 2.5 7.71l-24.7 20.75c-2 1.68-2.91 4.32-2.36 6.87l7.18 33.61c.63 3.69-3.24 6.51-6.56 4.76L67.56 102a7.03 7.03 0 0 0-7.12 0l-28.62 16.75c-3.31 1.74-7.19-1.07-6.56-4.76l7.18-33.61c.54-2.55-.36-5.19-2.36-6.87L5.37 52.78c-2.68-2.61-1.2-7.17 2.5-7.71l32.79-2.94a7.05 7.05 0 0 0 5.82-4.19l13.46-30.7c1.67-3.36 6.45-3.36 8.11-.01" />
+                    <path fill="#ffff8d"
+                          d="m67.07 39.77l-2.28-22.62c-.09-1.26-.35-3.42 1.67-3.42c1.6 0 2.47 3.33 2.47 3.33l6.84 18.16c2.58 6.91 1.52 9.28-.97 10.68c-2.86 1.6-7.08.35-7.73-6.13" />
+                    <path fill="#f4b400"
+                          d="M95.28 71.51L114.9 56.2c.97-.81 2.72-2.1 1.32-3.57c-1.11-1.16-4.11.51-4.11.51l-17.17 6.71c-5.12 1.77-8.52 4.39-8.82 7.69c-.39 4.4 3.56 7.79 9.16 3.97" />
+                </svg>
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"
+                     id="svgNote">
+                    <path fill="#fdd835"
+                          d="m68.05 7.23l13.46 30.7a7.05 7.05 0 0 0 5.82 4.19l32.79 2.94c3.71.54 5.19 5.09 2.5 7.71l-24.7 20.75c-2 1.68-2.91 4.32-2.36 6.87l7.18 33.61c.63 3.69-3.24 6.51-6.56 4.76L67.56 102a7.03 7.03 0 0 0-7.12 0l-28.62 16.75c-3.31 1.74-7.19-1.07-6.56-4.76l7.18-33.61c.54-2.55-.36-5.19-2.36-6.87L5.37 52.78c-2.68-2.61-1.2-7.17 2.5-7.71l32.79-2.94a7.05 7.05 0 0 0 5.82-4.19l13.46-30.7c1.67-3.36 6.45-3.36 8.11-.01" />
+                    <path fill="#ffff8d"
+                          d="m67.07 39.77l-2.28-22.62c-.09-1.26-.35-3.42 1.67-3.42c1.6 0 2.47 3.33 2.47 3.33l6.84 18.16c2.58 6.91 1.52 9.28-.97 10.68c-2.86 1.6-7.08.35-7.73-6.13" />
+                    <path fill="#f4b400"
+                          d="M95.28 71.51L114.9 56.2c.97-.81 2.72-2.1 1.32-3.57c-1.11-1.16-4.11.51-4.11.51l-17.17 6.71c-5.12 1.77-8.52 4.39-8.82 7.69c-.39 4.4 3.56 7.79 9.16 3.97" />
+                </svg>
+
+            </h2>
+
+
+            <div>
+                <input type="radio" name="rechercheParAvis" id="cinqEtoile">
+                <label for="rechercheParAvis">5 étoiles</label>
+            </div>
+            <div>
+                <input type="radio" name="rechercheParAvis" id="quatreEtoile">
+                <label for="quatreEtoile">4 étoiles</label>
+            </div>
+
+            <div>
+                <input type="radio" name="rechercheParAvis" id="troisEtoile">
+                <label for="troisEtoile">3 étoiles</label>
+            </div>
+
+
+        </div>
+
+
+
+        <div class="div2RechercheAvancee">
+            <h2>
+                Difficulté
+            </h2>
+            <input type="radio" asp-for="@Model.difficulte" value="1" />Facile<br />
+            
+
+            <input type="radio" asp-for="@Model.difficulte" value="2" />Moyen<br />
+            
+
+            <input type="radio" asp-for="@Model.difficulte" value="3" />Difficile<br />
+            
+
+
+
+        </div>
+        <div class="div2RechercheAvancee">
+            <h2>
+                Durée de préparation
+            </h2>
+
+            <input type="range" name="durrée" id="durée" min="0" max="5">
+
+
+        </div>
+        <div class="div2RechercheAvancee">
+            <h2>
+                Aliment
+            </h2>
+            <div>
+                <input type="text" name="premierIngredient" id="premierIngredient">
+                <label for="premierIngredient">1er ingrédient</label>
+            </div>
+            <div>
+                <input type="text" name="deuxiemeIngredient" id="deuxiemeIngredient">
+                <label for="deuxiemeIngredient">2ème ingrédient</label>
+            </div>
+
+
+        </div>
+    </div>
+
+    <div id="buttonValiderRecherche">
+        <button>
+            <input type="submit" value="Valider ma recherche" id="validerRecette">
+            <label for="validerRecette"></label>
+        </button>
+
+    </div>
+
+    </section>
+
+</form>
+
+@if (ViewData.ContainsKey("ValidateMessage"))
+{
+    <p>@ViewData["ValidateMessage"]</p>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+<section id=" sectionResultat">
+
+    <h1 id="titreResultatRecherche">
+        Resultats de votre recherche
+    </h1>
+
+    <div id="div1ResultatRecherche">
+        
+            @if (Model.recette != null)
+            {
+                @foreach (var recette in @Model.recette!)
+                {
+                <div class="div3ResultatRecherche">
+
+                    <img src="@recette.photo" alt="@recette.nom" height="300px" class="imgRecherche">
+                    <a asp-controller="Recettes" asp-action="Detail" asp-route-id="@(recette.id)">@(recette.nom)</a>
+
+                
+                
+                    <span>Note moyenne : </span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"
+                         id="svgNote">
+                        <path fill="#fdd835"
+                              d="m68.05 7.23l13.46 30.7a7.05 7.05 0 0 0 5.82 4.19l32.79 2.94c3.71.54 5.19 5.09 2.5 7.71l-24.7 20.75c-2 1.68-2.91 4.32-2.36 6.87l7.18 33.61c.63 3.69-3.24 6.51-6.56 4.76L67.56 102a7.03 7.03 0 0 0-7.12 0l-28.62 16.75c-3.31 1.74-7.19-1.07-6.56-4.76l7.18-33.61c.54-2.55-.36-5.19-2.36-6.87L5.37 52.78c-2.68-2.61-1.2-7.17 2.5-7.71l32.79-2.94a7.05 7.05 0 0 0 5.82-4.19l13.46-30.7c1.67-3.36 6.45-3.36 8.11-.01" />
+                        <path fill="#ffff8d"
+                              d="m67.07 39.77l-2.28-22.62c-.09-1.26-.35-3.42 1.67-3.42c1.6 0 2.47 3.33 2.47 3.33l6.84 18.16c2.58 6.91 1.52 9.28-.97 10.68c-2.86 1.6-7.08.35-7.73-6.13" />
+                        <path fill="#f4b400"
+                              d="M95.28 71.51L114.9 56.2c.97-.81 2.72-2.1 1.32-3.57c-1.11-1.16-4.11.51-4.11.51l-17.17 6.71c-5.12 1.77-8.52 4.39-8.82 7.69c-.39 4.4 3.56 7.79 9.16 3.97" />
+                    </svg>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"
+                         id="svgNote">
+                        <path fill="#fdd835"
+                              d="m68.05 7.23l13.46 30.7a7.05 7.05 0 0 0 5.82 4.19l32.79 2.94c3.71.54 5.19 5.09 2.5 7.71l-24.7 20.75c-2 1.68-2.91 4.32-2.36 6.87l7.18 33.61c.63 3.69-3.24 6.51-6.56 4.76L67.56 102a7.03 7.03 0 0 0-7.12 0l-28.62 16.75c-3.31 1.74-7.19-1.07-6.56-4.76l7.18-33.61c.54-2.55-.36-5.19-2.36-6.87L5.37 52.78c-2.68-2.61-1.2-7.17 2.5-7.71l32.79-2.94a7.05 7.05 0 0 0 5.82-4.19l13.46-30.7c1.67-3.36 6.45-3.36 8.11-.01" />
+                        <path fill="#ffff8d"
+                              d="m67.07 39.77l-2.28-22.62c-.09-1.26-.35-3.42 1.67-3.42c1.6 0 2.47 3.33 2.47 3.33l6.84 18.16c2.58 6.91 1.52 9.28-.97 10.68c-2.86 1.6-7.08.35-7.73-6.13" />
+                        <path fill="#f4b400"
+                              d="M95.28 71.51L114.9 56.2c.97-.81 2.72-2.1 1.32-3.57c-1.11-1.16-4.11.51-4.11.51l-17.17 6.71c-5.12 1.77-8.52 4.39-8.82 7.69c-.39 4.4 3.56 7.79 9.16 3.97" />
+                    </svg>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"
+                         id="svgNote">
+                        <path fill="#fdd835"
+                              d="m68.05 7.23l13.46 30.7a7.05 7.05 0 0 0 5.82 4.19l32.79 2.94c3.71.54 5.19 5.09 2.5 7.71l-24.7 20.75c-2 1.68-2.91 4.32-2.36 6.87l7.18 33.61c.63 3.69-3.24 6.51-6.56 4.76L67.56 102a7.03 7.03 0 0 0-7.12 0l-28.62 16.75c-3.31 1.74-7.19-1.07-6.56-4.76l7.18-33.61c.54-2.55-.36-5.19-2.36-6.87L5.37 52.78c-2.68-2.61-1.2-7.17 2.5-7.71l32.79-2.94a7.05 7.05 0 0 0 5.82-4.19l13.46-30.7c1.67-3.36 6.45-3.36 8.11-.01" />
+                        <path fill="#ffff8d"
+                              d="m67.07 39.77l-2.28-22.62c-.09-1.26-.35-3.42 1.67-3.42c1.6 0 2.47 3.33 2.47 3.33l6.84 18.16c2.58 6.91 1.52 9.28-.97 10.68c-2.86 1.6-7.08.35-7.73-6.13" />
+                        <path fill="#f4b400"
+                              d="M95.28 71.51L114.9 56.2c.97-.81 2.72-2.1 1.32-3.57c-1.11-1.16-4.11.51-4.11.51l-17.17 6.71c-5.12 1.77-8.52 4.39-8.82 7.69c-.39 4.4 3.56 7.79 9.16 3.97" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"
+                         id="svgNote">
+                        <path fill="#fdd835"
+                              d="m68.05 7.23l13.46 30.7a7.05 7.05 0 0 0 5.82 4.19l32.79 2.94c3.71.54 5.19 5.09 2.5 7.71l-24.7 20.75c-2 1.68-2.91 4.32-2.36 6.87l7.18 33.61c.63 3.69-3.24 6.51-6.56 4.76L67.56 102a7.03 7.03 0 0 0-7.12 0l-28.62 16.75c-3.31 1.74-7.19-1.07-6.56-4.76l7.18-33.61c.54-2.55-.36-5.19-2.36-6.87L5.37 52.78c-2.68-2.61-1.2-7.17 2.5-7.71l32.79-2.94a7.05 7.05 0 0 0 5.82-4.19l13.46-30.7c1.67-3.36 6.45-3.36 8.11-.01" />
+                        <path fill="#ffff8d"
+                              d="m67.07 39.77l-2.28-22.62c-.09-1.26-.35-3.42 1.67-3.42c1.6 0 2.47 3.33 2.47 3.33l6.84 18.16c2.58 6.91 1.52 9.28-.97 10.68c-2.86 1.6-7.08.35-7.73-6.13" />
+                        <path fill="#f4b400"
+                              d="M95.28 71.51L114.9 56.2c.97-.81 2.72-2.1 1.32-3.57c-1.11-1.16-4.11.51-4.11.51l-17.17 6.71c-5.12 1.77-8.52 4.39-8.82 7.69c-.39 4.4 3.56 7.79 9.16 3.97" />
+                    </svg>
+                    <p>22 commentaires</p>
+                </div>
+
+
+                }
+
+            }
+
+    </div>
+
+</section>

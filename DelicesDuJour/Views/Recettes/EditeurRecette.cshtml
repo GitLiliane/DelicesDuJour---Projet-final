@@ -1,0 +1,104 @@
+﻿@model EditeurRecetteViewModel
+
+<main class="mainAjouterRecette">
+    <form asp-controller="Recettes" asp-action="@ViewData["ActionFormulaire"]" method="post" enctype="multipart/form-data">
+        <section class="sectionAjouterRecette">
+            <h1>
+                @ViewData["TitrePage"]
+            </h1>
+         
+            <div class="divAjouterRecette">
+                <input type="hidden" asp-for="@Model.recette.id">
+                <div class="divAjouterRecette">
+                    <label asp-for="@Model.recette.nom"></label>
+                    <input asp-for="@Model.recette.nom">
+                    <span asp-validation-for="@Model.recette.nom" class="text-danger"></span>
+                </div>
+
+
+            </div>
+            <div>
+                <div class="divAjouterRecette">
+                    <label for="ingredientsEtQuantites">Ingredients et quantités</label>
+                </div>
+                <textarea name="ingredientsEtQuantites" id="ingredientsEtQuantites"></textarea>
+
+            </div>
+
+            <div>
+                <div class="divAjouterRecette">
+                    <label for="AjouterUneEtape">Ajouter une étape</label>
+                </div>
+                <input type="text" name="AjouterUneEtape" id="AjouterUneEtape">
+                <input type="submit" value="Valider l'étape" id="validerEtape">
+            </div>
+            <div>
+                <div class="divAjouterRecette">
+                    <label for="détailsEtape">Détails de l'étape</label>
+                </div>
+                <textarea name="détailsEtape" id="détailsEtape"></textarea>
+
+            </div>
+            <div class="divAjouterRecette">
+                <label asp-for="@Model.recette.temps_preparation"></label>
+                <input asp-for="@Model.recette.temps_preparation">
+                <span asp-validation-for="@Model.recette.temps_preparation" class="text-danger"></span>
+            </div>
+            <div class="divAjouterRecette">
+                <label asp-for="@Model.recette.temps_cuisson"></label>
+                <input asp-for="@Model.recette.temps_cuisson">
+                <span asp-validation-for="@Model.recette.temps_cuisson" class="text-danger"></span>
+            </div>
+            <div class="divAjouterRecette">
+                <label asp-for="@Model.recette.difficulte"></label>
+
+                <input asp-for="@Model.recette.difficulte" />
+
+                <span asp-validation-for="@Model.recette.difficulte" class="text-danger"></span>
+            </div>
+
+            <div class="divAjouterRecette">
+                <label asp-for="@Model.recette.categories_ids"></label>
+                <select asp-for="@Model.recette.categories_ids" asp-items="@Model.categories"></select>
+                <span asp-validation-for="@Model.recette.categories_ids" class="text-danger"></span>
+                
+            </div>
+            <div class="divAjouterRecette">
+                <label asp-for="@Model.recette.photoFile"></label>
+                <input type="file" asp-for="@Model.recette.photoFile">
+                <span asp-validation-for="@Model.recette.photoFile" class="text-danger"></span>
+            </div>
+
+            @if (ViewData["ActionFormulaire"] == "Modifier")
+            {
+                @if ((bool)ViewData["AfficherPhoto"] == true)
+                {
+                    <img src="@Model.recette.photo" alt="@Model.recette.nom">
+                }
+                else
+                {
+                    <p>Cette recette n'a pas de photo pour l'instant.</p>
+                }
+            }
+
+           
+            <div class="divAjouterRecette">
+                <input type="submit" value="Valider" id="validerRecette">
+                <label for="validerRecette">Publier la recette</label>
+
+                <input type="reset" value="Annuler" id="annulerRecette">
+                <label for="Annuler">Annuler</label>
+            </div>
+
+
+        </section>
+    </form>
+</main>
+@if (ViewData.ContainsKey("ValidateMessage"))
+{
+    <p>@ViewData["ValidateMessage"]</p>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

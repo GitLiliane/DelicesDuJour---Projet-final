@@ -1,0 +1,40 @@
+﻿<section id="sectionToutesRecettes">
+    <div id="div1ToutesRecettes">
+        <div>
+            <h1>Recettes de tous les utilisateurs</h1>
+
+        </div>
+        <div>
+            @foreach (var recette in @Model!)
+            {
+               
+
+                <div class="div3ToutesRecettes">
+                    <img src="@recette.photo" alt="Nems au porc" height="300px" class="imgToutesRecettes">
+                    <h2>
+
+                        <a asp-controller="Recettes" asp-action="Detail" asp-route-id="@(recette.id)">@(recette.nom)</a>
+                    </h2>
+
+                    
+                </div>
+
+                <div @* id="div3ModifierRecette" *@>
+
+                    <button id="bouttonModifierRecette"><a asp-controller="Recettes" asp-action="Modifier" asp-route-id="@(recette.id)">Modifier la recette</a></button>
+                </div>
+
+                <br />
+
+                <br />
+
+                <br />
+
+
+            }
+        </div>
+
+
+    </div>
+
+</section>

@@ -1,22 +1,1642 @@
-html {
-  font-size: 14px;
+:root {
+    box-sizing: border-box;
+    /* Changement du type de calcul des boîtes */
+    --hauteur-menu: 10%;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+/* Héritage pour tous les éléments */
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+    /* Héritage du nouveau type de calcul */
 }
 
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    background-image: url();
 }
+
+
+
+input {
+    outline: none;
+}
+
+/* BEGIN HEADER */
+header {
+    background-color: rgba(33, 34, 69, 255);
+    padding-right: 10px;
+}
+
+#header-top-line {
+    /*header */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--hauteur-menu);
+}
+
+
+
+#searchbar-wrapper {
+    width: 50%;
+    height: 50px;
+}
+
+    #searchbar-wrapper > input {
+        /*barre de recherche */
+        width: 100%;
+        height: 100%;
+        border-radius: 5px;
+    }
+
+#Moncompte {
+    color: white;
+    font-size: 1.4rem;
+    font-family: "Avenir", sans-serif;
+    text-decoration: none;
+}
+
+    #Moncompte:hover {
+        color: rgb(153, 217, 140)
+    }
+
+#Menu {
+    flex-grow: 0.7;
+    padding: 0 64px;
+}
+
+nav {
+    padding: 0px;
+    font-family: "Avenir", sans-serif;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    top: 0px;
+}
+
+    nav ul {
+        display: flex;
+        justify-content: space-between;
+        list-style-type: none;
+    }
+
+    nav li {
+        font-size: 1.4rem;
+        text-transform: uppercase;
+        text-align: center;
+        color: rgb(145, 124, 85)
+    }
+
+    nav a {
+        display: block;
+        text-decoration: none;
+        color: #eeeeee;
+        border-bottom: 2px solid transparent;
+        padding: 10px 0px;
+    }
+
+        nav a:hover {
+            color: rgb(145, 124, 85);
+            border-bottom: 2px solid rgb(145, 124, 85);
+        }
+
+@media screen and (max-width: 750px) {
+    nav ul {
+        display: flex;
+        flex-direction: column;
+        list-style-type: none;
+    }
+}
+/* END HEADER */
+/* BEGIN menuHamburger */
+.nav_menu {
+    display: flex;
+    justify-content: space-around;
+    margin-left: 5px white;
+}
+
+#categorie {
+    font-size: 1.5rem;
+}
+
+#durée {
+}
+
+.menu_hamburger {
+    width: 52px;
+    margin-top: 16px;
+    display: block;
+}
+
+.recherche_filtre {
+    width: 100px;
+    position: absolute;
+    left: 0px;
+}
+
+.texte_filtre.open {
+    margin-left: 0;
+    transform: translate(0);
+}
+
+
+.texte_filtre {
+    position: absolute;
+    left: 0px;
+    top: 180px;
+    height: 600px;
+    width: 800px;
+    background-color: rgba(193, 225, 176, 0.625);
+    font-size: 1.8rem;
+    transform: translate(-100%);
+    transition: transform 150ms ease-in;
+    backdrop-filter: blur(10px);
+    z-index: 10;
+}
+
+    .texte_filtre fieldset,
+    h1 {
+        color: rgb(90, 84, 55);
+    }
+
+    .texte_filtre h1 {
+        margin-left: 30px;
+    }
+
+#barre_recherche {
+    margin-left: 15px;
+    margin-top: 15px;
+    width: 80%;
+    height: 50px;
+    border-radius: 5px;
+}
+
+
+
+
+/* END MenuHamburger */
+
+/* BEGIN MAIN */
+
+#suggestions {
+    font-family: "Avenir", sans-serif, serif;
+    color: black;
+    font-size: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.vignette_plat {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    width: 100%;
+    margin-bottom: 50px;
+}
+
+    .vignette_plat a {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin: 16px;
+        text-decoration: none;
+        color: #151830;
+    }
+
+.aVignette {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 16px;
+    text-decoration: none;
+    color: #151830;
+}
+
+.vignette_plat h2 {
+    margin: 0;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.titreVignette {
+    margin: 0;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.imgCaroussel {
+    display: block;
+    border-radius: 20px;
+    transition: transform 250ms ease-in-out;
+    margin: 8px;
+    justify-items: center;
+    align-items: center;
+}
+
+.imgVignette {
+    display: block;
+    border-radius: 20px;
+    transition: transform 250ms ease-in-out;
+    margin: 8px;
+}
+
+.bloc_recettes {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.imgVignette:hover {
+    transform: scale(1.1);
+}
+
+.vignette_plat img:hover {
+    transform: scale(1.1);
+}
+
+.vignette_plat p {
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.noteVignette {
+    font-size: 0.95rem;
+    margin: 0;
+    z-index: 10;
+    justify-content: center;
+    text-align: center;
+}
+
+.noteRecette {
+    margin-bottom: 50px;
+}
+
+.splide__pagination {
+    display: none;
+}
+
+#recettes {
+    padding: 0 4rem;
+}
+
+#TitreSuggestions {
+    font-family: "Avenir", sans-serif, serif;
+    color: rgb(0, 0, 0);
+    font-size: 2.6rem;
+    display: flex;
+    margin-top: 3rem;
+    margin-bottom: 50px;
+    text-align: center;
+    justify-content:center;
+}
+
+#TitrRec {
+    font-family: "Avenir", sans-serif, serif;
+    color: rgb(0, 0, 0);
+    font-size: 2.6rem;
+    display: flex;
+    margin-top: 5rem;
+    margin-bottom: 50px;
+    margin-left : 50px;
+    
+}
+
+.recettes_utilisateur a {
+    font-family: "Avenir", sans-serif, serif;
+    display: block;
+    text-decoration: none;
+    color: #151830;
+    max-width: 400px;
+}
+
+.recettes_utilisateur img {
+    display: block;
+    border-radius: 15px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.recettes_utilisateur:hover img {
+    opacity: 1;
+    -webkit-animation: flash 1.5s;
+    animation: flash 1.5s;
+}
+
+@-webkit-keyframes flash {
+    0% {
+        opacity: .4;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes flash {
+    0% {
+        opacity: .4;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.recettes_utilisateur {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 400px);
+    column-count: 4;
+    justify-items: center;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    width: 100%;
+}
+
+@media screen and (max-width:1800px) {
+    .recettes_utilisateur {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 15px;
+    }
+}
+
+@media screen and (max-width:1300px) {
+    .recettes_utilisateur {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media screen and (max-width:768px) {
+    .recettes_utilisateur {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        width: 100%;
+    }
+}
+
+
+/* END MAIN */
+
+/* BEGIN FOOTER */
+footer {
+    background-color: #606159;
+    font-family: "Avenir", sans-serif, serif;
+    font-size: 1.1rem;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 30px;
+}
+
+
+
+.a-droite {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+
+#divContact {
+    display: flex;
+    flex-direction: column;
+}
+
+    #divContact div,
+    a {
+        margin-bottom: 10px;
+        margin-top: 10px;
+        text-decoration: none;
+        color: white;
+    }
+
+#logoTrustPilot {
+    width: 160px;
+    height: 80px;
+}
+
+#svgReseaux,
+#svgFacebook,
+#svgPinterest,
+#svgTwitter {
+    width: 50px;
+    height: 50px;
+}
+
+footer ul {
+    margin: 0px;
+}
+
+@media screen and (max-width: 1024px) {
+    .a-droite {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-size: 2rem;
+    }
+}
+/* END FOOTER */
+
+/* BEGIN page de connexion */
+#form-signin-wrapper {
+    height: 100vh;
+    width: 100vw;
+    background-color: rgb(217, 237, 146);
+    background-image: url(/assets/images/premiers-pas-dans-lalimentation-intuitive-2-scaled-jpg.webp);
+    opacity: 90%;
+}
+
+#form {
+    background-color: rgba(217, 237, 146, 0.194);
+    height: 100%;
+    align-content: center;
+}
+
+#global {
+    border: 6px solid #ffffff;
+    margin: 0 auto;
+    width: 60%;
+    background-color: rgb(181, 228, 140);
+    border-radius: 15px;
+    display: grid;
+    grid-template-columns: 1fr 3px 1fr;
+    justify-items: center;
+}
+
+    #global::after {
+        content: "";
+        display: block;
+        border: 1px solid rgb(255, 255, 255);
+        grid-column: 2 / span 1;
+        grid-row: 1;
+    }
+
+#connexion {
+    font-family: Verdana, "Geneva", Tahoma, sans-serif;
+    color: #151830;
+    margin: 50px 30px;
+    font-size: 1.4rem;
+    display: flex;
+    flex-direction: column;
+}
+
+    #connexion h1 {
+        padding: 20px;
+    }
+
+#inscription {
+    font-family: Verdana, "Geneva", Tahoma, sans-serif;
+    color: #151830;
+    margin: 50px 30px;
+    font-size: 1.4rem;
+}
+
+#submitConnexion,
+#submitInscription {
+    font-size: 1.2rem;
+    margin-bottom: 50px;
+}
+
+
+
+#identifiant, #motDePasse {
+    font-size: 1.4rem;
+}
+
+#logo_connexion {
+    position: absolute;
+    display: block;
+    top: 0px
+}
+
+@media screen and (max-width:1300px) {
+
+    #global {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    #logo_connexion {
+        display: none;
+    }
+
+    #submitConnexion,
+    #submitInscription {
+        margin-bottom: 0px
+    }
+}
+
+/* END page de connexion */
+
+/* BEGIN page recette */
+.etape {
+    font-family: Verdana, "Geneva", Tahoma, sans-serif;
+    font-size: 1.6rem;
+}
+
+    .etape h1 {
+        font-size: 2.8rem;
+        font-family: Verdana, "Geneva", Tahoma, sans-serif;
+        color: rgb(90, 84, 55);
+        justify-self: center;
+    }
+
+    .etape img {
+        width: 100%
+    }
+
+.divCommentaires {
+    margin-bottom: 70px;
+    margin-right: 50px;
+    justify-self: flex-end;
+}
+
+    .divCommentaires a {
+        text-decoration: none;
+        font-size: 1.1rem;
+        font-family: Verdana, "Geneva", Tahoma, sans-serif;
+        color: #6bb384
+    }
+
+        .divCommentaires a:hover {
+            color: rgb(90, 84, 55);
+        }
+
+#recette {
+    width: 80%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 65px 30px;
+    border-left: 2px solid #D9ED92;
+    border-right: 2px solid #D9ED92;
+}
+
+.etape > div {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+}
+
+.etape {
+    display: grid;
+    justify-items: center;
+    grid-gap: 10px;
+}
+
+.suite_recette h2 {
+    color: rgb(118, 200, 147);
+}
+
+#buttonEtapesPreparation {
+    display: flex;
+    justify-self: center;
+    margin-bottom: 60px;
+    cursor: pointer;
+}
+
+#buttonEtapesPreparation {
+    text-decoration: none;
+    padding: 10px;
+    font-family: arial;
+    font-size: 1em;
+    color: #1f497d;
+    background-color: #B5E48C;
+    border-radius: 24px;
+    -webkit-border-radius: 24px;
+    -moz-border-radius: 24px;
+    border: 4px solid #FFFFFF;
+    box-shadow: 3px 3px 12px #444444;
+    -webkit-box-shadow: 3px 3px 12px #444444;
+    -moz-box-shadow: 3px 3px 12px #444444;
+}
+
+    #buttonEtapesPreparation:hover {
+        padding: 10px;
+        color: #FFFFFF;
+        background-color: #76C893;
+        box-shadow: 1px 1px 4px #777777;
+        -webkit-box-shadow: 1px 1px 4px #777777;
+        -moz-box-shadow: 1px 1px 4px #777777;
+    }
+
+
+.suite_recette div {
+    font-size: 1rem;
+    font-family: Verdana, "Geneva", Tahoma, sans-serif;
+    color: rgb(31, 31, 72);
+    margin: 65px 40px;
+}
+
+#background_recette {
+    background-image: url();
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.etape_preparation {
+    color: rgb(24, 78, 119);
+    font-size: 2rem;
+}
+
+#etapeRecette li {
+    margin: 16px 0;
+}
+
+#svgNote,
+#svgTempsCuisson {
+    width: 25px;
+    height: 25px;
+}
+
+#div1RecetteCommentaire {
+    font-size: 1.2rem;
+    font-family: Verdana, "Geneva", Tahoma, sans-serif;
+    color: rgb(90, 84, 55);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+#sectionRecetteCommentaire {
+    width: 100%;
+    border-top: 2px dashed #D9ED92;
+}
+
+#buttonCommentaires {
+    appearance: none;
+    background-color: #FAFBFC;
+    border: 1px solid #B5E48C;
+    border-radius: 6px;
+    box-shadow: rgba(27, 31, 35, 0.04) 0 1px 0, rgba(255, 255, 255, 0.25) 0 1px 0 inset;
+    box-sizing: border-box;
+    color: #24292E;
+    cursor: pointer;
+    display: inline-block;
+    font-family: -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    list-style: none;
+    padding: 6px 16px;
+    position: relative;
+    transition: background-color 0.2s cubic-bezier(0.3, 0, 0.5, 1);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    vertical-align: middle;
+    white-space: nowrap;
+    word-wrap: break-word;
+    margin-bottom: 30px;
+}
+
+    #buttonCommentaires:hover {
+        background-color: #F3F4F6;
+        text-decoration: none;
+        transition-duration: 0.1s;
+    }
+
+    #buttonCommentaires:disabled {
+        background-color: #FAFBFC;
+        border-color: rgba(27, 31, 35, 0.15);
+        color: #959DA5;
+        cursor: default;
+    }
+
+    #buttonCommentaires:active {
+        background-color: #EDEFF2;
+        box-shadow: rgba(225, 228, 232, 0.2) 0 1px 0 inset;
+        transition: none 0s;
+    }
+
+    #buttonCommentaires:focus {
+        outline: 1px transparent;
+    }
+
+    #buttonCommentaires:before {
+        display: none;
+    }
+
+    #buttonCommentaires:-webkit-details-marker {
+        display: none;
+    }
+
+#div1Commentaires h2 {
+    color: rgb(118, 200, 147);
+    font-family: Verdana, "Geneva", Tahoma, sans-serif;
+    font-size: 1.6rem;
+}
+
+#svgProfil {
+    width: 35px;
+    height: 35px;
+}
+
+#div1CommentairesPassed span {
+    font-family: Verdana, "Geneva", Tahoma, sans-serif;
+    font-size: 1.4rem;
+}
+
+#div1CommentairesPassed p {
+    font-family: Verdana, "Geneva", Tahoma, sans-serif;
+    font-size: 1rem;
+}
+
+.Div2NoteMoyenne {
+    font-family: Verdana, "Geneva", Tahoma, sans-serif;
+    font-size: 0.9rem;
+}
+
+#div1CommentairesPassed {
+    margin-bottom: 50px;
+}
+
+#buttonEvaluer {
+    padding: 0.6em 2em;
+    border: none;
+    outline: none;
+    color: rgb(255, 255, 255);
+    background: #111;
+    cursor: pointer;
+    position: relative;
+    z-index: 0;
+    border-radius: 10px;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+    #buttonEvaluer:before {
+        content: "";
+        background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        background-size: 400%;
+        z-index: -1;
+        filter: blur(5px);
+        -webkit-filter: blur(5px);
+        width: calc(100% + 4px);
+        height: calc(100% + 4px);
+        animation: glowing-button-85 20s linear infinite;
+        transition: opacity 0.3s ease-in-out;
+        border-radius: 10px;
+    }
+
+@keyframes glowing-button-85 {
+    0% {
+        background-position: 0 0;
+    }
+
+    50% {
+        background-position: 400% 0;
+    }
+
+    100% {
+        background-position: 0 0;
+    }
+}
+
+#buttonEvaluer:after {
+    z-index: -1;
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #222;
+    left: 0;
+    top: 0;
+    border-radius: 10px;
+}
+
+@media screen and (max-width:1024px) {
+    .etape > div {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+@media screen and (max-width:1024px) {
+    .suite_recette div {
+        font-size: 2rem;
+    }
+
+    #recette {
+        width: 100%
+    }
+}
+
+@media screen and (max-width:600px) {
+
+    .etape {
+        font-size: 2.2rem;
+    }
+
+
+    #div1CommentairesPassed p {
+        font-size: 2rem;
+    }
+}
+
+/* END page recette */
+
+/*Begin page Mon compte */
+
+#div_moncompte {
+    background-image: url(/assets/images/caht2.webp);
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 180px);
+}
+
+
+#page_mon_compte {
+    height: 500px;
+    width: 800px;
+    background-color: rgba(193, 225, 176, 0.446);
+    top: 300px;
+    flex-direction: column;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+    #page_mon_compte .liens1_moncompte {
+        text-decoration: none;
+    }
+
+#div_liens1_moncompte {
+    margin-left: 5%;
+    font-family: Verdana, "Geneva", Tahoma, sans-serif;
+    font-size: 1.2rem;
+}
+
+    #div_liens1_moncompte .liens1_moncompte {
+        color: #6bb384;
+    }
+
+#text_moncompte {
+    margin-left: 5%;
+    font-family: Verdana, "Geneva", Tahoma, sans-serif;
+    font-size: 1.2rem;
+    color: #151830;
+}
+
+#liens2_moncompte {
+    text-decoration: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 0 1rem;
+    column-gap: 1.8rem;
+}
+
+    #liens2_moncompte a {
+        text-decoration: none;
+        margin-left: 5%;
+        font-family: Verdana, "Geneva", Tahoma, sans-serif;
+        font-size: 1.2rem;
+        color: #151830;
+    }
+
+    #liens2_moncompte button {
+        text-decoration: none;
+        padding: 10px;
+        font-family: arial;
+        font-size: 1em;
+        color: #1f497d;
+        background-color: #B5E48C;
+        border-radius: 24px;
+        -webkit-border-radius: 24px;
+        -moz-border-radius: 24px;
+        border: 4px solid #FFFFFF;
+        box-shadow: 3px 3px 12px #444444;
+        -webkit-box-shadow: 3px 3px 12px #444444;
+        -moz-box-shadow: 3px 3px 12px #444444;
+    }
+
+        #liens2_moncompte button:hover {
+            padding: 10px;
+            color: #FFFFFF;
+            background-color: #76C893;
+            box-shadow: 1px 1px 4px #777777;
+            -webkit-box-shadow: 1px 1px 4px #777777;
+            -moz-box-shadow: 1px 1px 4px #777777;
+        }
+
+@media screen and (max-width:750px) {
+    #liens2_moncompte {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+}
+
+.pb-3 {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+/* END page Mon compte */
+/* DEBUT page Ajouter recette */
+.mainAjouterRecette {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 180px);
+    background-color: rgba(193, 225, 176, 0.55);
+}
+
+.sectionAjouterRecette {
+    width: 75vw;
+    top: 300px;
+    padding: 80px;
+    flex-direction: column;
+    display: flex;
+    justify-content: space-evenly;
+    background-image: url(/images/copy-space-ingredients-bolognese-spaghetti.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    box-shadow: 7px 0px 10px rgb(105, 105, 105);
+    box-shadow: 0px 9px 20px rgb(105, 105, 105);
+}
+
+
+.divAjouterRecette {
+    margin-top: 0px;
+    margin-bottom: 40px;
+    font-family: Verdana, "Geneva", Tahoma, sans-serif;
+    font-size: 1.5rem;
+    color: #151830;
+}
+
+
+.sectionAjouterRecette h1 {
+    margin-top: 50px;
+    margin-bottom: 40px;
+    font-family: Verdana, "Geneva", Tahoma, sans-serif;
+    font-size: 2rem;
+    color: #151830;
+}
+
+#ingredientsEtQuantites,
+#détailsEtape {
+    margin-top: 0px;
+    margin-bottom: 40px;
+    width: 40%;
+    height: 200px;
+}
+
+#titre_recette {
+    width: 40%
+}
+
+#AjouterUneEtape {
+    margin-top: 0px;
+    margin-bottom: 40px;
+    width: 40%;
+    height: 50px;
+}
+
+#TempsPreparation,
+#validerEtape,
+#tempsDeCuisson,
+#categories,
+#ajouterPhoto,
+#validerRecette,
+#annulerRecette {
+    font-size: 25px;
+}
+
+@media screen and (max-width:1024px) {
+    #ingredientsEtQuantites,
+    #détailsEtape, #titre_recette, #AjouterUneEtape, .sectionAjouterRecette {
+        width: 100%;
+        padding: 0px;
+    }
+}
+
+/* FIN page Ajouter Recette */
+
+/* Begin page Recherche avancée */
+
+#titreRechercheAvancee {
+    display: flex;
+    justify-content: center;
+    font-family: "Avenir", sans-serif;
+    font-size: 2.4rem;
+    color: rgb(90, 84, 55);
+}
+
+#div1RechercheAvancee h2 {
+    font-family: Verdana, "Geneva", Tahoma, sans-serif;
+    font-size: 1.6rem;
+    color: rgb(90, 84, 55);
+}
+
+#div1RechercheAvancee {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    border-top: 2px dashed #D9ED92;
+    border-bottom: 2px dashed #D9ED92;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 10px;
+}
+
+
+    #div1RechercheAvancee div,
+    button,
+    #validerCategories,
+    #validerAvis,
+    #validerDifficulte,
+    #validerDuree,
+    #validerIngredient {
+        font-family: Verdana, "Geneva", Tahoma, sans-serif;
+        font-size: 1.2rem;
+        color: #151830;
+    }
+
+#validerCategories {
+    position: relative;
+    right: 0px;
+    left: 240px;
+    top: 55px;
+}
+
+#validerAvis {
+    position: relative;
+    left: 240px;
+    bottom: 8px;
+}
+
+#validerDifficulte {
+    position: relative;
+    left: 240px;
+    top: 36px;
+}
+
+#validerDuree {
+    position: relative;
+    left: 100px;
+    top: 58px;
+}
+
+#validerIngredient {
+    position: relative;
+    left: 240px;
+    top: 10px
+}
+
+.div2RechercheAvancee {
+    border-right: 2px solid #B5E48C;
+    padding-left: 20px;
+    padding-bottom: 15px;
+    background-color: #fafce3;
+}
+
+#buttonValiderRecherche {
+    display: flex;
+    justify-content: center;
+}
+
+    #buttonValiderRecherche button {
+        background-image: linear-gradient(-180deg, #B5E48C 0%, rgb(153, 217, 140) 100%);
+        border-radius: .5rem;
+        box-sizing: border-box;
+        color: rgb(90, 84, 55);
+        display: flex;
+        font-size: 20px;
+        justify-content: center;
+        padding: 1rem 1.75rem;
+        text-decoration: none;
+        border: 2px solid rgb(185, 192, 177);
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+    }
+
+
+        #buttonValiderRecherche button:hover {
+            background-image: linear-gradient(-180deg, rgb(153, 217, 140) 0%, #B5E48C 100%);
+        }
+
+@media (min-width: 768px) {
+    #buttonValiderRecherche button {
+        padding: 1rem 2rem;
+    }
+}
+
+#titreResultatRecherche {
+    display: flex;
+    justify-content: flex-start;
+    font-family: "Avenir", sans-serif;
+    font-size: 2.4rem;
+    color: rgb(90, 84, 55);
+    padding-top: 50px;
+    margin-left: 160px;
+}
+
+#div1ResultatRecherche {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 400px);
+    justify-items: center;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 32px;
+    width: 100%;
+}
+
+.imgRecherche {
+    display: block;
+    border-radius: 40px;
+    object-fit: cover;
+    width: 350px;
+    margin-bottom: 25px;
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    -webkit-transition: .3s ease-in-out;
+    transition: .3s ease-in-out;
+    border: 5px solid rgb(237, 238, 236);
+    box-shadow: 8px 5px 4px rgb(156, 156, 156);
+}
+
+#div1ResultatRecherche img:hover {
+    -webkit-transform: scale(1.1);
+    transform: scale(1.1);
+}
+
+#div1ResultatRecherche a {
+    font-family: "Avenir", sans-serif, serif;
+    display: block;
+    text-decoration: none;
+    color: #151830;
+    width: 100%;
+}
+
+.div3ResultatRecherche {
+    margin-bottom: 40px;
+    font-family: "Avenir", sans-serif, serif;
+    display: block;
+    text-decoration: none;
+    color: #151830;
+    width: 100%;
+}
+
+@media screen and (max-width:1024px) {
+    #div1RechercheAvancee {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+@media screen and (max-width:850px) {
+    .div2RechercheAvancee {
+        font-size: 2rem;
+    }
+}
+
+@media screen and (max-width:1200px) {
+
+    #div1ResultatRecherche {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(2, 400px);
+        justify-items: center;
+        align-items: center;
+        justify-content: space-evenly;
+        gap: 16px;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width:800px) {
+
+    #div1ResultatRecherche {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(1, 400px);
+        justify-items: center;
+        align-items: center;
+        justify-content: space-evenly;
+        gap: 16px;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width:450px) {
+
+    #div1ResultatRecherche {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(1, 250px);
+        justify-items: center;
+        align-items: center;
+        justify-content: space-evenly;
+        gap: 16px;
+        width: 100%;
+    }
+}
+
+/* Fin page Recherche avancée */
+
+/* Begin page Mes recettes */
+#div1TitreMesRecettes {
+    background-color: #f0f5be;
+    width: 68%;
+    border: 2px solid #D9ED92;
+}
+
+#sectionMesRecettes {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 100px;
+}
+
+#div1TitreMesRecettes h1 {
+    font-family: "Avenir", sans-serif;
+    font-size: 2.8rem;
+    color: rgb(90, 84, 55);
+    text-align: center;
+}
+
+.div1MesRecettes {
+    background-color: #fafce3;
+    width: 68%;
+    border-left: 2px solid #D9ED92;
+    border-right: 2px solid #D9ED92;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 40px;
+    padding: 40px;
+}
+
+.div2MesRecettes a {
+    font-family: "Avenir", sans-serif, serif;
+    text-decoration: none;
+    color: #151830;
+}
+
+.div2MesRecettes img {
+    border-radius: 25px;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    margin-bottom: 50px;
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    -webkit-transition: .3s ease-in-out;
+    transition: .3s ease-in-out;
+    border: 2px solid rgb(237, 238, 236);
+    box-shadow: 5px 5px 4px rgb(156, 156, 156);
+}
+
+    .div2MesRecettes img:hover {
+        -webkit-transform: scale(1.1);
+        transform: scale(1.1);
+    }
+
+.aMesRecettes {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    justify-items: center;
+    align-items: center;
+}
+
+.div3MesRecettes {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+#div3ModifierRecette {
+    display: flex;
+    justify-content: space-between;
+}
+
+#bouttonModifierRecette {
+    font-size: 0.9rem;
+    background-color: initial;
+    background-image: linear-gradient(-180deg, #9ddb29, #359732);
+    border-radius: 6px;
+    box-shadow: rgba(0, 0, 0, 0.1) 0 2px 4px;
+    color: #FFFFFF;
+    cursor: pointer;
+    display: inline-block;
+    font-family: Inter, -apple-system, system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+    height: 40px;
+    line-height: 40px;
+    outline: 0;
+    overflow: hidden;
+    padding: 0 20px;
+    pointer-events: auto;
+    position: relative;
+    text-align: center;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    vertical-align: top;
+    white-space: nowrap;
+    z-index: 9;
+    border: 0;
+    transition: box-shadow .2s;
+}
+
+    #bouttonModifierRecette:hover {
+        box-shadow: rgba(116, 155, 93, 0.5) 0 3px 8px;
+    }
+
+@media screen and (max-width:1400px) {
+    .div1MesRecettes {
+        display: grid;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        align-items: center;
+        justify-content: space-evenly;
+    }
+}
+
+@media screen and (max-width:850px) {
+    .div2MesRecettes a {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .div1MesRecettes {
+        width: 100%;
+    }
+}
+
+
+
+/* Fin page Mes recettes */
+
+/* Début Page Contact */
+
+#sectionContact {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10%;
+    background-color: #faf4f1;
+}
+
+#divPhoto1,
+#divPhoto2 {
+    background-image: url(/assets/images/traditional-salad-with-pieces-medium-rare-grilled-ahi-tuna-sesame-with-fresh-vegetable-salad-rice-plate.jpg);
+    background-size: contain;
+    width: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+#divPhoto1 {
+    box-shadow: 7px 0px 10px rgb(194, 197, 186);
+}
+
+#divPhoto2 {
+    box-shadow: 0px 0px 20px rgb(194, 197, 186);
+}
+
+#div1Contact {
+    width: 100%;
+    padding: 5%;
+    background-color: #fafce3;
+    border: 2px solid #D9ED92;
+    border-radius: 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10%;
+    margin-bottom: 10%;
+}
+
+#div2TitreContact {
+    font-family: "Avenir", sans-serif;
+    font-size: 2rem;
+    color: rgb(90, 84, 55);
+    text-align: center;
+}
+
+#textareaContact {
+    width: 100%;
+    height: 350px;
+    font-size: 1.6rem;
+}
+
+#envoyerContact input {
+    font-size: 1.4rem;
+}
+
+@media screen and (max-width:800px) {
+    #sectionContact {
+        gap: 0px
+    }
+}
+/* Fin Page Contact */
+
+/* Debut page Admin */
+
+#sectionAdmin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #d1d3c0;
+}
+
+#div1Admin {
+    width: 50%;
+    height: 300px;
+    background-color: #b4b89a;
+    border-radius: 15px;
+    margin-top: 10%;
+    margin-bottom: 10%;
+    box-shadow: 7px 0px 10px rgb(105, 105, 105);
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.bouttonAdmin {
+    font-family: "Avenir", sans-serif;
+    font-size: 1.8rem;
+    background-color: initial;
+    background-image: linear-gradient(-180deg, #9ddb29, #359732);
+    border-radius: 6px;
+    box-shadow: rgba(0, 0, 0, 0.1) 0 2px 4px;
+    color: #FFFFFF;
+    cursor: pointer;
+    display: inline-block;
+    font-family: Inter, -apple-system, system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+    height: 80px;
+    line-height: 40px;
+    outline: 0;
+    overflow: hidden;
+    padding: 0 20px;
+    pointer-events: auto;
+    position: relative;
+    text-align: center;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    vertical-align: top;
+    white-space: nowrap;
+    z-index: 9;
+    border: 0;
+    transition: box-shadow .2s;
+}
+
+    .bouttonAdmin:hover {
+        box-shadow: rgba(116, 155, 93, 0.795) 0 5px 10px;
+    }
+
+@media screen and (max-width: 1200px) {
+    .bouttonAdmin {
+        height: 40px;
+    }
+
+    #div1Admin {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+}
+
+/* Fin page Admin */
+
+/* Debut page Toutes recettes */
+
+#sectionToutesRecettes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 68%;
+}
+
+#div1ToutesRecettes {
+    background-color: #f0f5be;
+    width: 100%;
+    border: 2px solid #D9ED92;
+    margin-top: 5%;
+    margin-bottom: 10%;
+    box-shadow: 7px 0px 10px rgb(105, 105, 105);
+    padding-left: 50px;
+}
+
+    #div1ToutesRecettes h1 {
+        font-family: "Avenir", sans-serif;
+        font-size: 2.2rem;
+        color: rgb(90, 84, 55);
+        text-align: center;
+    }
+
+    #div1ToutesRecettes a {
+        font-family: "Avenir", sans-serif;
+        font-size: 1rem;
+        color: black;
+    }
+
+.div3ToutesRecettes {
+    display: flex;
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+.aToutesRecettes {
+    position: flex;
+    flex-direction: column;
+}
+
+.imgToutesRecettes {
+    border-radius: 25px;
+    object-fit: cover;
+    width: 120px;
+    height: 80px;
+    margin-bottom: 50px;
+    border: 1px solid rgb(237, 238, 236);
+    box-shadow: 3px 3px 2px rgb(156, 156, 156);
+}
+
+@media screen and (max-width: 800px) {
+    #div1ToutesRecettes {
+        width: 100%;
+    }
+}
+
+/* Fin page Toutes recettes */
+
+/* Debut page Tous Utilisateurs */
+
+#sectionTousUtilisateurs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#div1TousUtilisateurs {
+    background-color: #f0f5be;
+    width: 68%;
+    border: 2px solid #D9ED92;
+    margin-top: 5%;
+    margin-bottom: 10%;
+    box-shadow: 7px 0px 10px rgb(105, 105, 105);
+    padding-left: 50px;
+    display: flex;
+    flex-direction: column;
+}
+
+    #div1TousUtilisateurs h1 {
+        font-family: "Avenir", sans-serif;
+        font-size: 2.2rem;
+        color: rgb(90, 84, 55);
+        text-align: center;
+    }
+
+    #div1TousUtilisateurs a {
+        font-family: "Avenir", sans-serif;
+        font-size: 1.6rem;
+        color: rgb(0, 0, 0);
+    }
+
+@media screen and (max-width: 800px) {
+    #div1TousUtilisateurs {
+        width: 100%;
+    }
+}
+
+#DetailUtilisateur {
+    font-family: "Avenir", sans-serif;
+    font-size: 1.6rem;
+}
+
+/* Fin page Tous Utilisateurs */

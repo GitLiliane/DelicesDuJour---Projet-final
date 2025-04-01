@@ -1,0 +1,73 @@
+﻿@model Utilisateur
+<section id="form-signin-wrapper">
+
+    <div id="form">        
+        <div id="global">
+
+            <form asp-controller="Access" asp-action="SignIn" method="post">
+
+                <div id="connexion">
+                    <h1>
+                        Connectez-vous
+                    </h1>
+                    <div>
+                        <label asp-for="@Model.email"></label>
+                        <input asp-for="@Model.email">
+                        <span asp-validation-for="@Model.email" class="text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="@Model.pass_word"></label>
+                        <input asp-for="@Model.pass_word">
+                        <span asp-validation-for="@Model.pass_word" class="text-danger"></span>
+                    </div>
+                    <div>
+                        <input type="submit" value="Envoyer" id="submitConnexion">
+                        <input type="reset" value="effacer" id="submitInscription">
+                    </div>
+                </div>
+
+                @if (ViewData["ValidateMessage"] != null)
+                {
+                    <p>@ViewData["ValidateMessage"]</p>
+                }
+            </form>
+            <form asp-controller="Access" asp-action="SignUp" method="post">
+                <div id="inscription">
+                    <h1>
+                        Pas encore inscrit ? Inscrivez-vous
+                    </h1>
+                    <div class="divConnexion">
+                        <div>
+                            <label asp-for="@Model.identifiant"></label>
+                            <input asp-for="@Model.identifiant">
+                            <span asp-validation-for="@Model.identifiant" class="text-danger"></span>
+                        </div>
+
+                        <div>
+
+                            <label asp-for="@Model.email"></label>
+                            <input asp-for="@Model.email">
+                            <span asp-validation-for="@Model.email" class="text-danger"></span>
+                        </div>
+                        <div>
+                            <label asp-for="@Model.pass_word"></label>
+                            <input asp-for="@Model.pass_word">
+                            <span asp-validation-for="@Model.pass_word" class="text-danger"></span>
+                        </div>
+                        <div>
+                            <input type="submit" value="Envoyer" id="submitInscription">
+                            <input type="reset" value="effacer" id="submitInscription">
+                        </div>
+                    </div>
+                </div>
+
+                @if (ViewData["ValidateMessage"] != null)
+                {
+                    <p>@ViewData["ValidateMessage"]</p>
+                }
+            </form>
+        </div>
+
+    </div>
+
+</section>
